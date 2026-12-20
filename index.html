@@ -1,0 +1,814 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Art of Letting Go</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+    background: #171b2b;
+    color: #f1eae2;
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+}
+
+::selection {
+    background: #d4a6aa;
+    color: #171b2b;
+}
+
+.progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 0%;
+    height: 3px;
+    background: #e2aeb5;
+    z-index: 100;
+}
+
+nav {
+    position: absolute;
+    top: 0;
+    width: 100%;
+    padding: 28px 7%;
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: #b6b0c1;
+    z-index: 5;
+}
+
+.hero {
+    min-height: 100svh;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 110px 10%;
+    background:
+      radial-gradient(ellipse at 75% 30%, #78617a 0%, transparent 35%),
+      radial-gradient(ellipse at 15% 85%, #52617b 0%, transparent 45%),
+      linear-gradient(135deg,#22283c,#171b2b 70%);
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    width: 350px;
+    height: 350px;
+    right: 8%;
+    top: 25%;
+    border-radius: 50%;
+    background: #e5c4bd;
+    opacity: .13;
+    filter: blur(2px);
+    box-shadow: 0 0 100px 50px #d3aeb0;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+}
+
+.eyebrow {
+    font-size: 10px;
+    letter-spacing: 5px;
+    color: #d2aeb3;
+    margin-bottom: 35px;
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 400;
+    font-size: clamp(55px, 10vw, 120px);
+    line-height: 1.08;
+}
+
+.hero h1 em {
+    color: #d9adb5;
+}
+
+.hero-description {
+    margin-top: 35px;
+    color: #c2bdc7;
+    font-size: 14px;
+    line-height: 2;
+}
+
+.scroll-btn {
+    margin-top: 55px;
+    border: 1px solid #bba3ae;
+    background: transparent;
+    color: #f1eae2;
+    padding: 17px 25px;
+    font-size: 10px;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.scroll-btn:hover {
+    background: #e5c4bd;
+    color: #171b2b;
+}
+
+/* chapter design */
+
+.chapter {
+    min-height: 85vh;
+    padding: 130px 11%;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.chapter::after {
+    content: attr(data-number);
+    position: absolute;
+    right: 7%;
+    top: 12%;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(130px, 22vw, 270px);
+    opacity: .055;
+    pointer-events: none;
+}
+
+.c1 {
+    background: linear-gradient(140deg,#e9ded8,#d5c7ca);
+    color: #383441;
+}
+
+.c2 {
+    background:
+      radial-gradient(ellipse at 85% 20%,#735b72,transparent 45%),
+      linear-gradient(135deg,#343249,#24283b);
+}
+
+.c3 {
+    background:
+      radial-gradient(ellipse at 10% 80%,#667a86,transparent 45%),
+      linear-gradient(135deg,#263d4a,#1e283b);
+}
+
+.c4 {
+    background:
+      radial-gradient(ellipse at 85% 25%,#856b76,transparent 40%),
+      linear-gradient(135deg,#443344,#272438);
+}
+
+.chapter-number {
+    font-size: 10px;
+    letter-spacing: 4px;
+    margin-bottom: 45px;
+    opacity: .65;
+}
+
+.chapter h2 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 400;
+    font-size: clamp(37px,6vw,72px);
+    line-height: 1.3;
+    max-width: 850px;
+    position: relative;
+    z-index: 2;
+}
+
+.chapter h2 em {
+    color: #d9adb5;
+}
+
+.c1 h2 em {
+    color: #a66d75;
+}
+
+.description {
+    margin-top: 40px;
+    margin-left: auto;
+    max-width: 450px;
+    font-size: 15px;
+    line-height: 2.1;
+    opacity: .78;
+    position: relative;
+    z-index: 2;
+}
+
+.divider {
+    width: 65px;
+    height: 1px;
+    background: currentColor;
+    opacity: .4;
+    margin: 50px 0;
+}
+
+.quote {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: clamp(23px,4vw,39px);
+    line-height: 1.5;
+    max-width: 700px;
+}
+
+/* Memory section */
+
+.memories {
+    padding: 120px 10%;
+    background: #ede6df;
+    color: #34323a;
+}
+
+.memories-heading {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(40px,7vw,80px);
+    font-weight: 400;
+    margin-bottom: 15px;
+}
+
+.memories-intro {
+    font-size: 14px;
+    color: #8b7b79;
+    margin-bottom: 65px;
+}
+
+.memory-grid {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 18px;
+}
+
+.memory-card {
+    min-height: 210px;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: #e0d5d1;
+    transition: .4s;
+}
+
+.memory-card:nth-child(2) {
+    background: #d7dce0;
+}
+
+.memory-card:nth-child(3) {
+    background: #ded9e5;
+}
+
+.memory-card:nth-child(4) {
+    background: #e8d6d4;
+}
+
+.memory-card:nth-child(5) {
+    background: #d7dcd4;
+}
+
+.memory-card:hover {
+    transform: translateY(-6px);
+}
+
+.memory-card span {
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: #877b7a;
+}
+
+.memory-card h3 {
+    font-family: 'Playfair Display',serif;
+    font-weight: 400;
+    font-size: 27px;
+}
+
+/* timeline */
+
+.timeline {
+    padding: 120px 10%;
+    background: #22283b;
+}
+
+.timeline h2 {
+    font-family: 'Playfair Display',serif;
+    font-size: clamp(40px,7vw,75px);
+    font-weight: 400;
+    margin-bottom: 70px;
+}
+
+.timeline-item {
+    display: grid;
+    grid-template-columns: 70px 1fr;
+    gap: 25px;
+    padding: 35px 0;
+    border-top: 1px solid #ffffff25;
+}
+
+.timeline-item span {
+    color: #d9adb5;
+    font-size: 11px;
+}
+
+.timeline-item h3 {
+    font-family: 'Playfair Display',serif;
+    font-size: 28px;
+    font-weight: 400;
+    margin-bottom: 12px;
+}
+
+.timeline-item p {
+    max-width: 520px;
+    color: #b5b5c0;
+    font-size: 14px;
+    line-height: 2;
+}
+
+/* final */
+
+.final {
+    min-height: 100svh;
+    padding: 110px 10%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background:
+      radial-gradient(ellipse at 70% 20%,#967985,transparent 45%),
+      linear-gradient(140deg,#373044,#202638);
+}
+
+.final h2 {
+    font-family: 'Playfair Display',serif;
+    font-size: clamp(50px,9vw,110px);
+    font-weight: 400;
+    line-height: 1.2;
+}
+
+.final h2 em {
+    color: #e3b7b9;
+}
+
+.final p {
+    max-width: 540px;
+    margin-top: 40px;
+    font-size: 15px;
+    line-height: 2.2;
+    color: #d2c8ce;
+}
+
+.final button {
+    align-self: flex-start;
+    margin-top: 55px;
+    padding: 17px 28px;
+    background: #e4c0bb;
+    color: #302737;
+    border: none;
+    font-size: 10px;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.final button:hover {
+    background: white;
+    transform: translateY(-4px);
+}
+
+#ending {
+    display: none;
+    margin-top: 55px;
+    font-family: 'Playfair Display',serif;
+    font-style: italic;
+    font-size: clamp(28px,5vw,48px);
+    line-height: 1.5;
+    color: #f2d5d4;
+}
+
+footer {
+    padding: 30px 8%;
+    background: #171b2b;
+    color: #858393;
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.reveal {
+    opacity: 0;
+    transform: translateY(35px);
+    transition: opacity 1s ease, transform 1s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media(max-width:650px) {
+    .hero { padding: 110px 7%; }
+    .chapter { padding: 100px 7%; min-height: auto; }
+    .description { margin-left: 0; }
+    .memory-grid { grid-template-columns: 1fr; }
+    .memory-card { min-height: 170px; }
+    .memories,.timeline { padding: 90px 7%; }
+    .final { padding: 100px 7%; }
+    footer { flex-direction: column; gap: 15px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="progress" id="progress"></div>
+
+<nav>
+    <span>THE ART OF LETTING GO</span>
+    <span>A PERSONAL ARCHIVE · 2026</span>
+</nav>
+
+<!-- OPENING -->
+
+<section class="hero">
+<div class="hero-content">
+
+    <div class="eyebrow">A DOCUMENTATION OF SOMETHING REAL</div>
+
+    <h1>
+        The art of<br>
+        <em>letting go.</em>
+    </h1>
+
+    <div class="hero-description">
+        A story about meeting someone,<br>
+        loving them, waiting, and eventually<br>
+        finding the courage to leave.
+    </div>
+
+    <button class="scroll-btn"
+    onclick="document.getElementById('chapter1').scrollIntoView()">
+        EXPLORE THE STORY ↓
+    </button>
+
+</div>
+</section>
+
+<!-- CHAPTER 1 -->
+
+<section class="chapter c1" id="chapter1" data-number="01">
+
+    <div class="chapter-number reveal">01 / THE BEGINNING</div>
+
+    <h2 class="reveal">
+        Before I knew your name,<br>
+        <em>I already remembered you.</em>
+    </h2>
+
+    <div class="description reveal">
+        MPLS. A girl with a little blue hair.
+        A documentation assignment.
+        Nothing extraordinary,
+        at least not to anyone else.
+
+        I didn't know who you were.
+        I didn't know your favourite songs,
+        your laughter, or the little things
+        that would eventually become familiar.
+
+        I just knew that I wanted to know you more.
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="quote reveal">
+        "Some people arrive quietly,
+        without knowing that they'll occupy
+        so much space in someone's mind."
+    </div>
+
+</section>
+
+<!-- CHAPTER 2 -->
+
+<section class="chapter c2" data-number="02">
+
+    <div class="chapter-number reveal">02 / FALLING</div>
+
+    <h2 class="reveal">
+        I started collecting<br>
+        <em>little pieces of you.</em>
+    </h2>
+
+    <div class="description reveal">
+        The Valorant games. The conversations.
+        The awkward silences. Your drawings.
+        Your music and all those
+        little things I wanted to understand.
+
+        I remember how happy I was when you
+        said I smelled good. How I noticed
+        the smallest gestures. How I could
+        turn an ordinary afternoon into
+        something that is worth remembering.
+
+        I was falling, and I didn't
+        want to stop.
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="quote reveal">
+        "I never needed extraordinary moments.
+        Ordinary moments with you were enough."
+    </div>
+
+</section>
+
+<!-- CHAPTER 3 -->
+
+<section class="chapter c3" data-number="03">
+
+    <div class="chapter-number reveal">03 / THE WAITING</div>
+
+    <h2 class="reveal">
+        I stayed, even when<br>
+        <em>there was nowhere to go.</em>
+    </h2>
+
+    <div class="description reveal">
+        I knew you had a past. I knew your heart
+        wasn't necessarily looking in my direction.
+
+        When I learned you only saw me as a friend,
+        I tried to accept it. I stepped away,
+        came back, and tried to become someone
+        who could simply exist in your life
+        without expecting anything.
+
+        I kept waiting for circumstances to change.
+        For a possibility. For a different tomorrow.
+
+        And somehow, I kept finding reasons to stay.
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="quote reveal">
+        "I was waiting for a door to open,
+        forgetting that I was standing outside
+        of a house that wasn't mine."
+    </div>
+
+</section>
+
+<!-- CHAPTER 4 -->
+
+<section class="chapter c4" data-number="04">
+
+    <div class="chapter-number reveal">04 / THE EXHAUSTION</div>
+
+    <h2 class="reveal">
+        Eventually,<br>
+        even hope became <em>heavy.</em>
+    </h2>
+
+    <div class="description reveal">
+        I got tired.
+
+        Tired of begging for a place in your heart.
+        Tired of chasing something uncertain.
+        Tired of interpreting every little gesture.
+        Tired of returning to the same place
+        that kept hurting me.
+
+        I still cared. I still had feelings.
+        But I was beginning to lose myself
+        in the process of trying to remain
+        someone in your life.
+
+        And I couldn't keep doing that.
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="quote reveal">
+        "There comes a point when staying
+        becomes a greater act of abandoning
+        yourself than leaving ever could."
+    </div>
+
+</section>
+
+<!-- MEMORY ARCHIVE -->
+
+<section class="memories">
+
+    <div class="chapter-number reveal">A COLLECTION OF LITTLE THINGS</div>
+
+    <h2 class="memories-heading reveal">Fragments<br>of a story.</h2>
+
+    <p class="memories-intro reveal">
+        Things that might seem ordinary to the world.
+        Things I will remember differently.
+    </p>
+
+    <div class="memory-grid">
+
+        <div class="memory-card reveal">
+            <span>01 / FIRST SIGHT</span>
+            <h3>The little blue hair.</h3>
+        </div>
+
+        <div class="memory-card reveal">
+            <span>02 / CONNECTION</span>
+            <h3>The little conversations.</h3>
+        </div>
+
+        <div class="memory-card reveal">
+            <span>03 / AFFECTION</span>
+            <h3>The letter and the gift.</h3>
+        </div>
+
+        <div class="memory-card reveal">
+            <span>04 / UNCERTAINTY</span>
+            <h3>The waiting.</h3>
+        </div>
+
+        <div class="memory-card reveal">
+            <span>05 / ACCEPTANCE</span>
+            <h3>The decision.</h3>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- TIMELINE -->
+
+<section class="timeline">
+
+    <div class="chapter-number reveal">LOOKING BACK</div>
+
+    <h2 class="reveal">A timeline<br>of feelings.</h2>
+
+    <div class="timeline-item reveal">
+        <span>01.</span>
+        <div>
+            <h3>The little blue hair.</h3>
+            <p>
+                The first time I saw you.
+                Before there was a name,
+                before there was a story.
+            </p>
+        </div>
+    </div>
+
+    <div class="timeline-item reveal">
+        <span>02.</span>
+        <div>
+            <h3>The little conversations.</h3>
+            <p>
+                The games, the jokes,
+                the nervousness, and
+                the things I never said.
+            </p>
+        </div>
+    </div>
+
+    <div class="timeline-item reveal">
+        <span>03.</span>
+        <div>
+            <h3>The letter and the gift.</h3>
+            <p>
+                A small attempt to make
+                someone else's day a little warmer.
+            </p>
+        </div>
+    </div>
+
+    <div class="timeline-item reveal">
+        <span>04.</span>
+        <div>
+            <h3>The waiting.</h3>
+            <p>
+                All those days I thought
+                perhaps tomorrow would be different.
+            </p>
+        </div>
+    </div>
+
+    <div class="timeline-item reveal">
+        <span>05.</span>
+        <div>
+            <h3>The decision.</h3>
+            <p>
+                Finally understanding that
+                I could care about someone
+                without waiting for them.
+            </p>
+        </div>
+    </div>
+
+</section>
+
+<!-- FINAL -->
+
+<section class="final">
+
+    <div class="eyebrow reveal">05 / THE DEPARTURE</div>
+
+    <h2 class="reveal">
+        This time,<br>
+        I'm choosing<br>
+        <em>myself.</em>
+    </h2>
+
+    <p class="reveal">
+        I don't regret meeting you.
+        I don't regret the feelings,
+        the memories, or the person
+        I became while loving you.
+
+        You don't have to be the villain
+        of my story for me to decide
+        that it's time to leave.
+
+        I hope life treats you kindly.
+        I hope you find everything
+        you're looking for.
+
+        And I hope that someday,
+        remembering you won't feel
+        like something I need to survive.
+    </p>
+
+    <button onclick="showEnding()">
+        ONE LAST THING →
+    </button>
+
+    <div id="ending">
+        I loved you, Cleo.<br>
+        But now, I have to love myself enough to leave.
+    </div>
+
+</section>
+
+<footer>
+    <span>THE ART OF LETTING GO</span>
+    <span>END OF DOCUMENT.</span>
+</footer>
+
+<script>
+
+// Reading progress bar
+
+window.addEventListener("scroll", () => {
+    const total = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = total > 0 ? window.scrollY / total * 100 : 0;
+    document.getElementById("progress").style.width = progress + "%";
+});
+
+// Scroll reveal animations
+
+const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+        }
+    });
+}, {
+    threshold: 0.12
+});
+
+document.querySelectorAll(".reveal").forEach(element => {
+    observer.observe(element);
+});
+
+// Final message
+
+function showEnding() {
+    const ending = document.getElementById("ending");
+    ending.style.display = "block";
+
+    ending.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+}
+
+</script>
+
+</body>
+</html>
